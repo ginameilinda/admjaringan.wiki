@@ -93,7 +93,6 @@ _**Restart Service Bind9 dan Network Interfaces**_<br>
 `/etc/init.d/networking restart`<br>
 
 ## Testing DNS Server
-_**DNS Server dengan Perintah nslookup**_<br>
 Mencoba DNS Server yang telah dibuat dengan perintah nslookup.<br>
 `nslookup bem.poltektedc.org`
 <br>Jika berhasil maka hasilnya.
@@ -102,3 +101,10 @@ Mencoba DNS Server yang telah dibuat dengan perintah nslookup.<br>
      Address: 192.168.5.5#53
      Name   : bem.poltektedc.org
      Address: 192.168.5.5
+Mencoba DNS Server dengan menggunakan IP Address.<br>
+`nslookup 192.168.5.5`
+<br>Jika berhasil maka hasilnya.
+
+     Server : 192.168.5.5
+     Address: 192.168.5.5#53
+     5.5.168.192.in-addr.arpa name = bem.poltektedc.org.
