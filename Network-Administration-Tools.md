@@ -1,16 +1,19 @@
-     Administrator yaitu seorang atau sebuah tim yang bertindak sebagai pengatur dalam suatu jaringan. Mengadministrasi server dalam jaringan adalah suatu pekerjaan seorang administrator dimana administrator tersebut mempunyai tugas sebagai berikut.
+     Gina Meilinda [D11161047]
+
+Administrator yaitu seorang atau sebuah tim yang bertindak sebagai pengatur dalam suatu jaringan. Mengadministrasi server dalam jaringan adalah suatu pekerjaan seorang administrator dimana administrator tersebut mempunyai tugas sebagai berikut.
 1. Membuat server.
 2. Mengelola jaringan yang tersambung dengan server.
 3. Memonitor jaringan.
 4. Mengamankan jalannya transfer data dalam jaringan.
-     Beberapa tanggung jawab jabatan admin jaringan antara lain.
+
+<br>Beberapa tanggung jawab jabatan admin jaringan antara lain.
 1. Memastikan keamanan jaringan (security).
 2. Mengatur pengguna.
 3. Mengatur cadangan data.
 4. Troubleshooting atau penanganan masalah.
 5. Updating.
 
-**Tools yang Dipakai untuk Administrasi Jaringan**
+## **Tools yang Dipakai untuk Administrasi Jaringan**
 
 1. SSH, sebuah protokol jaringan kriptografi untuk komunikasi data yang aman, login antarmuka baris perintah, perintah eksekusi jarak jauh, dan layanan jaringan lainnya antara dua jaringan komputer.
 2. Telnet, kepanjangan dari Telecommunications Network Protocol berfungsi mengontrol dan mengakses komputer dari jarak yang jauh melalui jaringan internet.
@@ -19,10 +22,10 @@
 5. Web Proxy, suatu aplikasi yang menjadi perantara antara client dengan server, sehingga client tidak akan berhubungan langsung dengan server-server yang ada di Internet. Web Proxy juga berfungsi untik memberikan control atau hak akses kepada pengguna.
 6. DHCP, Dynamic Configuration Protocol adalah layanan yang secara otomatis memberikan nomor IP kepada komputer yang memintanya. Komputer yang memberikan nomor IP disebut sebagai DHCP server, sedangkan komputer yang meminta nomor IP disebut sebagai DHCP Client.
 
-**Installasi Tools**
+## **Installasi Tools**
 
-  a. Ubuntu Server 16.04
-  b. Intallasi Ubuntu Server 16.04 
+     a. Ubuntu Server 16.04
+     b. Intallasi Ubuntu Server 16.04 
 
 Langkah pertama adalah memasukan DVD installer Ubuntu Server 16.04 kedalam komputer. Ubah setting bios anda supaya prioritas device boot memilih DVD lebih dulu dibandingkan harddisk. Apabila anda menggunakan VM, anda bisa menggunakan file iso yang sudah anda unduh tanpa harus menuliskan terlebih dahulu ke DVD.Beberapa sistem virtualisasi memiliki opsi tambahan untuk mengaktifkan file ISO yang sudah anda pilih agar dimount oleh VM. 
 
@@ -63,6 +66,6 @@ Langkah pertama adalah memasukan DVD installer Ubuntu Server 16.04 kedalam kompu
       Komputer akan boot dari harddisk setelah DVD / iso kita unmount. Anda bisa membiarkan menu boot loader untuk memilih opsi default.
 23. Login Prompt Ubuntu Server 16.04 
 
-**Updating Installasi dan Pemeriksaan Service**
+## **Updating Installasi dan Pemeriksaan Service**
 
-Untuk Update package gunakan printah **apt-get update**.
+     Untuk Update package gunakan printah apt-get update.
