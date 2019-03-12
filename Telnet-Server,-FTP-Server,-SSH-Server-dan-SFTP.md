@@ -72,3 +72,61 @@ Buka web browser lalu ketikkan <br>
 `ftp://domain_anda` atau `ftp://no_IP`
 <br>
 Masukkan username dan password user yang telah dibuat sebelumnya, jika berhasil maka bisa masuk ke dalam home user tersebut.
+
+## Konsep SSH dan SFTP
+**Konsep SSH**
+<br>
+Jika saat ini Anda menggunakan Linux atau Mac, maka bukan perkara yang sulit saat menggunakan SSH. Bilamana Anda menggunakan Windows, maka Anda perlu memiliki SSH client untuk membuka koneksi SSH. SSH client yang paling banyak digunakan adalah PuTTY. Informasi selengkapnya bisa Anda baca di sini. Untuk pengguna Mac dan Linux, buka program terminal dan kemudian ikuti prosedurnya. SSH command terdiri atas 3 bagian berbeda.<br><br>
+`ssh {user}@{host}`
+<br><br>
+Command SSH key memberi perintah pada sistem Anda bahwa Anda ingin membuka Koneksi Secure Shell yang dienkripsi. {user} merujuk pada akun yang ingin Anda akses. Misalnya, Anda ingin mengakses pengguna root, yang pada dasarnya sama untuk administrator sistem dengan hak lengkap untuk memodifikasi apa pun pada sistem. {host} merujuk pada komputer yang ingin Anda akses. Bisa jadi ini adalah alamat IP (misalnya, 244.235.23.19) atau nama domain (misalnya, www.xyzdomain.com).
+<br><br>
+Pada saat Anda menekan tombol Enter, Anda akan diminta untuk memasukkan password untuk akun yang diminta. Ketika Anda mengetikkan password, Anda tidak akan melihat apa pun di layar. Padahal, password Anda sedang ditransmisikan. Setelah memasukkan password, tekan tombol Enter sekali lagi. Jika password yang Anda masukkan sudah benar, maka akan muncul jendela terminal remote.
+<br><br>
+**Konsep SFTP**
+<br>
+SFTP (Secure File Transfer Protocol), SFTP ini sama seperti FTP yaitu sebagai metode yang digunakan untuk mentransfer file atau berbagai data melalui sebuah jaringan. Hanya saja SFTP ini mentransfer file melalui SSH dan tentunya menggunakan port dari ssh yaitu 22. Sesuai dengan nama nya yaitu SFTP (Secure File Transfer Protocol) dikarenakan protocol ini dirancang untuk melakukan manajemen file, transfer file dan fungsi akses lain yang lebih aman dari protocol sebelumnya yaitu FTP. Jika kalian tahu, SFTP ini adalah kombinasi dari FTP dan SCP, sehingga terdapat kombinasi fleksibilitas FTP dan keamanan SCP.
+<br><br>
+Ini suatu pembaruan yang sangat bagus dari pendahulunya yaitu FTP (File Transfer Protocol), yang digunakan hanya untuk melakukan transfer file atau data saja. Dan dibandingkan dengan protocol sebelumnya yaitu SCP, SFTP ini memungkinkan kita dapat melakukan remote file atau dapat dikatakan protocol transfer file jarak jauh dengan metode ssh. Sedangkan SCP (Secure Copy) ini adalah sebuah protocol dan didalamnya juga terdapat program untuk melakukan penyalinan yang aman.
+<br><br>
+Jadi dengan adanya kombinasi antara FTP dan SCP ini kita dapat melakukan transfer file dengan terjamin keamanannya, dan juga kita dapat memungkinkan melakukan remote file atau dapat dikatakan transfer file jarak jauh. Jadi SFTP ini merupakan sebagai penyedia layanan yang menyediakan akses file, transfer file, dan fungsi manajemen diatas data yang terpercaya dan bahkan manipulasi file. Sedangkan SCP ini digunakan untuk memberikan transfer data yang kedap dari gangguan, karena SCP mempunyai program yang dapat melakukan penyalinan aman.
+
+## Instalasi dan Konfigursi SSH dan SFTP
+
+**Instalasi dan Konfigursi SSH**
+<br>
+Secara default SSH sudah terinstall di Ubuntu Server, jika belum install dengan perintah.<br>
+`apt-get install openssh-server`
+
+      $ sudo apt-get install ssh
+      $ sudo nano /etc/ssh/sshd_config
+Sudah berhasil masuk ke SSH Server, namun masih menggunakan port yang default (22), biasanya para administrator system mengubah no port yang sedikit susah untuk ditebak misalkan port 4012.
+<br><br>
+**Mengubah port default ssh server**
+
+      nano /etc/ssh/sshd_config
+      Port 4012 #baris 5 PermitRootLogin no #baris 28
+Tujuan dari itu adalah supaya user root tidak diperbolehkan login pada SSH. Kemudian restart SSHnya.<br>
+`/etc/init.d/ssh restart`
+<br>Setelah itu langsung dicoba dari SIS client.
+<br><br>
+**Instalasi dan Konfigursi SFTPD**
+<br>
+Instalasi SFTPD.<br>
+`apt-get install proftpd`
+<br>
+Pilih “stand alone” ketika muncul pilihan saat installasi. Setelah terinstall, pastikan kita sudah masuk sebagai akun `root`, edit file `/etc/proftpd/proftpd.conf`.
+<br>
+Ubah ServerName dengan domain atau IP Server.
+<br>
+`ServerName "domain/IP"`
+<br>
+Hilangkan `#` pada DefaultRoot. Sesudah itu save konfigurasinya dengan `ctrl+x` kemudian `y` dan `Enter`.
+<br><br>
+**Configure SFTP Access with ProFTPd**
+<br>
+Buat file konfigurasi untuk dapat mengaktifkan SFTP pada folder conf.d/.
+<br>
+nano /etc/proftpd/conf.d/sftp.conf
+<br>
+Konfigurasinya hampir sama dengan Apache, kalau sudah terbiasa mengkonfigurasi Apache maka ini akan jadi sangat mudah, kalau belum pernah pun juga akan mudah.
