@@ -46,7 +46,8 @@ Sesudah itu save konfigurasinya dengan `ctrl+x` ketik `y` kemudian `Enter`.
 **Restart Service Squid Proxy**<br>
 `/etc/init.d/squid restart`
 <br><br>
-**Setting Browser**<br>
+**Setting Browser**
+
      Buka browsernya lalu ke setting Proxy
      Pilih yang manual configuration 
      Lalu masukan IP Server dan Port Squid Proxy
