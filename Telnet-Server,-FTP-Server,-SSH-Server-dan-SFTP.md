@@ -26,3 +26,49 @@ Perintah pertama (`nano /etc/services`) digunakan untuk mengedit file `/etc/serv
      telnet serverip
      telnet 29/tcp
      sudo /etc/init.d/xinetd restart
+
+## Konsep FTP Server
+Pada FTP terdapat sebuah model FTP, model FTP adalah standar yang mampu mendeskripsikan sebuah operasi sederhana. Model FTP memiliki tugas mendefinisikan perintah yang berpartisipasi dalam sebuah perpindahan file dari kedua kanal komunikasi yang terbentuk serta komponen-komponen FTP yang mengatur kedua kanal dan definisi terminologi yang digunakan untuk komponen-komponen tersebut.
+<br><br>
+Sesuai namanya yaitu file transfer protocol (FTP) yang berarti segala prosesnya masuk dalam protokol client dan server. Client FTP disebut sebagai user, dimana para pengguna FTP melakukan perintah dan proses dari mesin yang disebut client. Proses ini berupa serangkaian operasi pada perangkat lunak FTP. Sedangkan pengertian File transfer protocol server atau FTP server adalah tempat dimana FTP client terhubung dan melakukan proses yang berlangsung.
+
+## Instalasi dan Konfigurasi FTP Server
+Masuklah sebagai root dengan perintah `sudo su`, lalu install aplikasi vsftpd dengan perintah `apt-get install vsftpd`.<br><br>
+Instal aplikasi NFS dengan perintah `apt-get install nfs-kernel-server`.<br><br>
+
+_**Mengubah alamat IP**_<br>
+Ketikkan perintah berikut di terminal.<br>
+`nano /etc/network/interfaces`
+<br>
+Lalu masukkan alamat IP yang akan digunakan untuk proxy server.
+<br>
+Edit isi file sesuai dengan gambar diatas, untuk alamat IP sesuaikan dengan alamat IP yang kalian butuhkan.
+<br><br>
+_**Restart Network**_<br>
+Langkah selanjutnya merestart jaringan agar IP pada Ubuntu berubah, ketikan perintah <br>
+`/etc/init.d/networking restart`
+<br>pada terminal untuk merestart jaringan.
+<br><br>
+_**Mengkonfigurasi file vsftpd**_<br>
+Masuklah pada direktori squid lalu buka file konfigurasi squid dengan mengetikan perintah `nano /etc/vsftpd.conf`.<br><br>
+Lalu cari baris `allow anonymous FTP` dengan kombinasi tombol `Ctrl+W`, disable anonymous agar anonymous user tidak bisa masuk dan pastikan tidak ada tanda pagar di depan `anonymous_enable=NO`. 
+<br><br>
+_**Start Service FTP untuk Menjalankan vsftpd**_<br>
+Ketikkan perintah `/etc/init.d/vsftpd start` untuk menjalankan vsftpd.
+<br><br>
+_**Buat sebuah file bernama ftp1.txt pada direktori /srv/ftp**_<br>
+Langkah selanjutnya masuk pada direktori `/srv/ftp` dan buat file bernama `ftp1.txt`.
+<br>
+Lalu isi file sesuai keinginan.
+<br><br>
+_**Membuat layanan Authenticated FTP**_<br>
+Langkah selanjutnya membuat layanan authenticated FTP untuk memberikan hak akses pada user yang diizinkan. Lalu isi data untuk user yang diberi hak akses.
+<br><br>
+_**Restart service vsftpd**_<br>
+Restart jaringan pada vsftpd dengan perintah `/etc/init.d/vsftpd restart`.
+
+## Testing FTP
+Buka web browser lalu ketikkan <br>
+`ftp://domain_anda` atau `ftp://no_IP`
+<br>
+Masukkan username dan password user yang telah dibuat sebelumnya, jika berhasil maka bisa masuk ke dalam home user tersebut.
