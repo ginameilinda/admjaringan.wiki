@@ -19,3 +19,10 @@ Secara default, telnet menggunakan port 23. Jika menggunakan port default terseb
 `nano /etc/services`
 <br>
 Perintah pertama (`nano /etc/services`) digunakan untuk mengedit file `/etc/services`, pada file ini akan merubah port telnet dari 23 menjadi 29. Cari pada bagian yang ditunjukkan dengan teks warna hijau. Untuk mempercepat pencarian, gunakan fasilitas pencarian dengan menekan tombol kombinasi `ctrl+w` kemudian ketikkan kata kunci pencarian dengan telnet. Selanjutnya rubah angka 23 menjadi 29. Simpan perubahan yang dilakukan `crtl+x` kemudian yes, dan restart komputer dengan perintah kedua ( reboot ).
+
+## Testing Telnet
+
+     sudo /etc/init.d/xinetd status
+     telnet serverip
+     telnet 29/tcp
+     sudo /etc/init.d/xinetd restart
