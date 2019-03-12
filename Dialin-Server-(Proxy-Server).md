@@ -9,3 +9,46 @@ Proxy Server adalah server yang diletakkan di antara sebuah aplikasi client dan 
 4. Sebagai Contoh : Pada saat klient membuka hubungan HTTP (port 80) dengan suatu web server, firewall pada router yang menerima segera mengenali bahwa ada paket data yang berasal dari klien dengan nomor port 80.
 5. Misal kita juga mempunyai satu HTTP proxy server yang berjalan pada port 3130.
 6. Pada Firewall router kita buat satu aturan yang menyatakan bahwa setiap paket yang datang dari jaringan lokal menuju ke port 80 harus dibelokkan ke arah alamat HTTP proxy server port 3130. Akibatnya, semua permintaan web dari pengguna akan masuk dan diwakili oleh HTTP proxy server diatas.
+
+## Installasi dan konfigurasi Proxy Server
+_**Instalasi Squid Proxy**_<br>
+`apt-get install squid 3`<br><br>
+
+_**Konfigurasi Squid Proxy**_<br>
+`nano /etc/squid/squid.conf`<br>
+Lalu tekan `ctrl+w` lalu ketikan `cache_mgr` lalu ubah `cache_mgr [namadomain]` <br>
+Lalu tekan `ctrl+w` lalu ketikan `visible_hostname` lalu uabh `visible_hostname [namadomain]` <br>
+Lalu tekan `ctrl+w` lalu ketikan `cache_dir ufs /var` lalu hapus tanda `#` <br>
+Lalu tekan `ctrl+w` lalu ketikan `cache_mem` lalu ubah `cache_mem 512 mb` <br>
+Lalu tekan `ctrl+w` lalu ketikan `http_access deny all` lalu hapus tanda `#` <br>
+Lalu tekan `ctrl+w` lalu ketikan `acl CONNECT` lalu tambahkan dibawahnya <br>
+
+     acl local src 192.168.5.0/24 -> (sesuaikan dengan IP Server Network Anda)
+     acl blokir dstdomain "/etc/squid3/blokir"
+     acl blokkey url_regex -i "/etc/squid3/kata.txt"
+     http_access deny blokir
+     http_access deny blokkey
+     http_access allow local
+Sesudah itu save konfigurasinya dengan `ctrl+x` ketik `y` kemudian `Enter`.<br><br>
+
+_**Membuat List Situs Blokir**_ <br>
+Lalu masuk kedirektori Home buat sebuah _file text_ untuk membuat list situs yang ingin diblokir
+<br>
+`nano /home/user/`
+<br>
+`nano kata.txt`
+<br>
+Lalu isikan situs yang ingin diblokir
+<br>
+Sesudah itu save konfigurasinya dengan `ctrl+x` ketik `y` kemudian `Enter`.
+
+## Testing Proxy Server
+**Restart Service Squid Proxy**<br>
+`/etc/init.d/squid restart`
+<br><br>
+**Setting Browser**<br>
+     Buka browsernya lalu ke setting Proxy
+     Pilih yang manual configuration 
+     Lalu masukan IP Server dan Port Squid Proxy
+Contoh IP Server 192.168.5.5 Port 3128<br>
+Sesudah disetting coba buka situs yang tadi telah diblokir diserver apakah terblokir atau tidak.
